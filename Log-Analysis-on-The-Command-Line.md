@@ -279,3 +279,7 @@ Outputs the count alongside each unique IP.
 sort -nr:
 
 Sorts the results numerically in descending order (-n for numeric, -r for reverse).
+
+  awk '$9 == 200' apache.log ---- Returns log entries with HTTP 200 responses
+  awk '$9 == 200' apache.log | wc -l --- list numbers of responses
+grep -E 'post=1[1-9]' apache-ex2.log | wc -l --- show blog posts with ID between 11 and 19 observed in the log file (-E means searching for a pattern instead of hard coded strings)
