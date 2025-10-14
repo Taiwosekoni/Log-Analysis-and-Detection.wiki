@@ -258,3 +258,20 @@ user@tryhackme$ grep -v "/index.php" apache.log | grep "203.64.78.90"
 Notice that in the above command, we filtered out the index.php page and piped the output into another grep command that only pulled log entries that contained the IP address 203.64.78.90.
 
 While command-line log analysis offers powerful capabilities, it might only suit some scenarios, especially when dealing with vast and complex log datasets. A dedicated log analysis solution, like the Elastic (ELK) Stack or Splunk, can be more efficient and offer additional log analysis and visualization features. However, the command line remains essential for quick and straightforward log analysis tasks.
+
+
+cut -d ' ' -f 1 apache.log:
+
+Extracts the first field (IP address) from each line of the Apache log.
+-d ' ' specifies a space as the delimiter.
+-f 1 selects the first field (IP address).
+sort:
+
+Sorts the IP addresses alphabetically or numerically, grouping identical IPs together.
+uniq -c:
+
+Counts the occurrences of each unique IP address.
+Outputs the count alongside each unique IP.
+sort -nr:
+
+Sorts the results numerically in descending order (-n for numeric, -r for reverse).
