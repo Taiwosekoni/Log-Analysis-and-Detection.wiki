@@ -259,7 +259,11 @@ Notice that in the above command, we filtered out the index.php page and piped t
 
 While command-line log analysis offers powerful capabilities, it might only suit some scenarios, especially when dealing with vast and complex log datasets. A dedicated log analysis solution, like the Elastic (ELK) Stack or Splunk, can be more efficient and offer additional log analysis and visualization features. However, the command line remains essential for quick and straightforward log analysis tasks.
 
+****Example****
+Using cut, sort, and uniq in combination with awk or other command-line tools, you can generate a histogram of IP frequency from an Apache log or similar data file. Here is the full command with an explanation:
 
+cut -d ' ' -f 1 apache.log | sort | uniq -c | sort -nr
+Explanation:
 cut -d ' ' -f 1 apache.log:
 
 Extracts the first field (IP address) from each line of the Apache log.
